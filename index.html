@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathesh S — Full Stack Developer</title>
+<style>
+  :root{
+    --navy:#12233F;
+    --navy-2:#1B3358;
+    --navy-3:#24476E;
+    --paper:#FFFFFF;
+    --paper-2:#F1F5F9;
+    --line:#DCE3EC;
+    --ink:#1B2430;
+    --muted:#5B6472;
+    --muted-2:#7A8494;
+    --gold:#C7962F;
+    --gold-2:#E0B45C;
+    --teal:#2E7D6B;
+    --display:Georgia, 'Times New Roman', serif;
+    --body:'Segoe UI', Arial, Helvetica, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:var(--navy);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  .wrap{max-width:1000px; margin:0 auto; padding:0 32px;}
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    font-size:13px;
+    letter-spacing:0.02em;
+    background:rgba(18,35,63,0.96);
+    border-bottom:1px solid var(--navy-3);
+  }
+  header .brand{font-family:var(--display); font-weight:700; font-size:16px; color:#fff;}
+  header nav{display:flex; gap:26px;}
+  header nav a{color:rgba(255,255,255,0.75); transition:color .2s;}
+  header nav a:hover{color:var(--gold-2);}
+  @media (max-width:640px){
+    header nav{gap:14px;}
+    header nav a:nth-child(3){display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:#fff;
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:130px 32px 60px;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:linear-gradient(90deg, rgba(199,150,47,0.06) 1px, transparent 1px);
+    background-size:64px 100%;
+    pointer-events:none;
+  }
+  .hero::after{
+    content:'';
+    position:absolute;
+    top:-120px; right:-120px;
+    width:420px; height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(199,150,47,0.16) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    max-width:1000px;
+    margin:0 auto;
+    width:100%;
+  }
+  .eyebrow{
+    font-size:13px;
+    font-weight:600;
+    color:var(--gold-2);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--gold-2);
+    border-radius:50%;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(38px, 7vw, 72px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin-bottom:16px;
+    color:#fff;
+  }
+  .hero h1 span{color:var(--gold-2); font-style:italic;}
+  .hero-sub{
+    font-size:clamp(16px, 1.6vw, 19px);
+    color:rgba(255,255,255,0.72);
+    max-width:600px;
+    margin-bottom:40px;
+    font-weight:400;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+    font-size:13.5px;
+    margin-bottom:50px;
+  }
+  .hero-meta a, .hero-meta span{
+    border:1px solid rgba(255,255,255,0.22);
+    padding:8px 14px;
+    border-radius:3px;
+    color:#fff;
+    transition:border-color .2s, background .2s;
+  }
+  .hero-meta a:hover{border-color:var(--gold-2); background:rgba(199,150,47,0.12);}
+
+  .stack-diagram{
+    display:flex;
+    flex-direction:column;
+    border-top:1px solid rgba(255,255,255,0.28);
+    max-width:680px;
+  }
+  .stack-layer{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:1px solid rgba(255,255,255,0.14);
+    padding:13px 0;
+  }
+  .stack-layer .layer-label{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold-2);
+    width:110px;
+    flex-shrink:0;
+  }
+  .stack-layer .layer-items{
+    font-size:14.5px;
+    color:rgba(255,255,255,0.88);
+    text-align:right;
+  }
+  @media (max-width:640px){
+    .stack-layer{flex-direction:column; align-items:flex-start; gap:4px;}
+    .stack-layer .layer-items{text-align:left;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:90px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:44px;
+    border-bottom:2px solid var(--navy);
+    padding-bottom:14px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(24px,3.4vw,34px);
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .section-tag{
+    font-size:12px;
+    color:var(--gold);
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about p{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+  .about p:last-child{margin-bottom:0;}
+  .about-facts{
+    font-size:13.5px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    background:var(--paper-2);
+    border-left:3px solid var(--gold);
+    border-radius:0 6px 6px 0;
+    padding:22px 22px;
+  }
+  .about-facts .fact-label{color:var(--teal); display:block; margin-bottom:2px; font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;}
+  .about-facts .fact-value{color:var(--ink);}
+  @media (max-width:800px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- STACK / SKILLS ---------- */
+  .skills{background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  .skill-cat{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:3px solid var(--navy);
+    border-radius:6px;
+    padding:28px;
+  }
+  .skill-cat:nth-child(2){border-top-color:var(--teal);}
+  .skill-cat h3{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:15px;
+    color:var(--navy);
+    margin-bottom:14px;
+  }
+  .skill-cat:nth-child(2) h3{color:var(--teal);}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tags span{
+    font-size:13px;
+    font-weight:600;
+    background:var(--navy);
+    color:#fff;
+    padding:6px 13px;
+    border-radius:100px;
+  }
+  .skill-cat:nth-child(2) .skill-tags span{background:var(--teal);}
+  @media (max-width:800px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- BUILD LOG ---------- */
+  .buildlog{background:var(--paper);}
+  .log-entry{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:26px;
+    padding:30px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .log-entry:first-of-type{padding-top:0;}
+  .log-entry:last-of-type{border-bottom:none;}
+  .log-time{
+    font-size:12.5px;
+    color:var(--muted-2);
+    padding-top:4px;
+  }
+  .log-time .log-tag{
+    display:inline-block;
+    font-size:10px;
+    font-weight:700;
+    background:var(--navy);
+    color:#fff;
+    padding:3px 9px;
+    border-radius:3px;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .log-tag.project{background:var(--teal);}
+  .log-content h3{
+    font-family:var(--display);
+    font-size:21px;
+    font-weight:700;
+    margin-bottom:6px;
+    color:var(--navy);
+  }
+  .log-content .role{
+    font-style:italic;
+    font-size:13.5px;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:10px;
+    display:block;
+  }
+  .log-content p{
+    font-size:15px;
+    color:var(--muted);
+    max-width:600px;
+  }
+  @media (max-width:640px){
+    .log-entry{grid-template-columns:1fr; gap:10px;}
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .certs{background:var(--navy); color:#fff;}
+  .certs .section-head{border-bottom-color:var(--navy-3);}
+  .certs .section-head h2{color:#fff;}
+  .certs .section-tag{color:var(--gold-2);}
+  .cert-list{display:flex; flex-direction:column; gap:12px;}
+  .cert-row{
+    background:var(--navy-2);
+    border-left:3px solid var(--gold);
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 22px;
+    transition:background .2s;
+  }
+  .cert-row:hover{background:var(--navy-3);}
+  .cert-row .cert-name{font-size:15px; font-weight:600; color:#fff;}
+  .cert-row .cert-issuer{
+    font-size:12px;
+    color:var(--gold-2);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .cert-row .check{
+    font-size:12px;
+    color:rgba(255,255,255,0.55);
+    flex-shrink:0;
+    margin-left:16px;
+  }
+  @media (max-width:640px){
+    .cert-row{flex-direction:column; align-items:flex-start; gap:8px;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
+    color:#fff;
+    padding:110px 0 50px;
+    text-align:center;
+  }
+  .contact .eyebrow{justify-content:center;}
+  .contact h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(28px,5vw,46px);
+    letter-spacing:-0.01em;
+    margin-bottom:18px;
+    color:#fff;
+  }
+  .contact p{
+    color:rgba(255,255,255,0.7);
+    max-width:480px;
+    margin:0 auto 36px;
+    font-size:15.5px;
+  }
+  .contact-actions{
+    display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:70px;
+  }
+  .btn{
+    font-size:14px;
+    font-weight:600;
+    padding:13px 26px;
+    border-radius:100px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:background .2s, color .2s, border-color .2s, transform .2s;
+  }
+  .btn-primary{background:var(--gold); color:var(--navy);}
+  .btn-primary:hover{background:var(--gold-2); transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(255,255,255,0.28); color:#fff;}
+  .btn-ghost:hover{border-color:var(--teal); transform:translateY(-2px);}
+  .foot-meta{
+    font-size:12px;
+    color:rgba(255,255,255,0.5);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    border-top:1px solid rgba(255,255,255,0.14);
+    padding-top:22px;
+  }
+
+  a:focus-visible, .stack-layer:focus-visible{
+    outline:2px solid var(--gold-2);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">MATHESH S</span>
+  <nav>
+    <a href="#stack">Stack</a>
+    <a href="#log">Build Log</a>
+    <a href="#certs">Certs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Open to full-time roles · Coimbatore</div>
+    <h1>Mathesh S<br><span>Full Stack Developer</span></h1>
+    <p class="hero-sub">Final-year M.Sc. Software Systems student who works end to end — interface, server, and the database underneath. Currently shipping full stack projects and looking for a first engineering role.</p>
+    <div class="hero-meta">
+      <a href="mailto:matheshsathish11@gmail.com">matheshsathish11@gmail.com</a>
+      <a href="tel:+918015327131">+91 80153 27131</a>
+      <a href="https://github.com/mathesh017" target="_blank" rel="noopener">github.com/mathesh017</a>
+      <a href="https://linkedin.com/in/mathesh-s" target="_blank" rel="noopener">linkedin.com/in/mathesh-s</a>
+    </div>
+
+    <div class="stack-diagram" aria-label="Technology stack">
+      <div class="stack-layer">
+        <span class="layer-label">Frontend</span>
+        <span class="layer-items">JavaScript · Web application UI</span>
+      </div>
+      <div class="stack-layer">
+        <span class="layer-label">Backend</span>
+        <span class="layer-items">Java · Python · C++ · Backend integration</span>
+      </div>
+      <div class="stack-layer">
+        <span class="layer-label">Data</span>
+        <span class="layer-items">SQL · Database management</span>
+      </div>
+      <div class="stack-layer">
+        <span class="layer-label">Practice</span>
+        <span class="layer-items">Team collaboration · Problem-solving · Critical thinking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Profile</h2>
+      <span class="section-tag">01 — About</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Motivated and enthusiastic final-year M.Sc. Software Systems student seeking an opportunity to begin a professional career in a reputed organization.</p>
+        <p>Looking to apply technical knowledge, analytical skills, and a willingness to learn — while contributing to organizational success and continuously growing as an engineer.</p>
+      </div>
+      <div class="about-facts">
+        <div>
+          <span class="fact-label">Education</span>
+          <span class="fact-value">M.Sc. Software Systems, KG College of Arts and Science — 2022–Present (76.56%)</span>
+        </div>
+        <div>
+          <span class="fact-label">Prior schooling</span>
+          <span class="fact-value">Ruby Matriculation HSS, Coimbatore — 71%</span>
+        </div>
+        <div>
+          <span class="fact-label">Based in</span>
+          <span class="fact-value">Coimbatore, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <span class="section-tag">02 — Stack</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h3>Technical</h3>
+        <div class="skill-tags">
+          <span>C++</span><span>Python</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>Digital Marketing</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Working style</h3>
+        <div class="skill-tags">
+          <span>Team Collaboration</span><span>Problem-Solving</span><span>Time Management</span><span>Communication</span><span>Critical Thinking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="buildlog" id="log">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Experience &amp; Projects</h2>
+      <span class="section-tag">03 — Build Log</span>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-time"><span class="log-tag">Experience</span><br>2025</div>
+      <div class="log-content">
+        <h3>Full Stack Developer</h3>
+        <span class="role">Edu Tantr</span>
+        <p>Gained hands-on experience across web application development, database management, and backend integration. Sharpened problem-solving through real-world project implementation and testing.</p>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-time"><span class="log-tag project">Project</span><br>AI / Analytics</div>
+      <div class="log-content">
+        <h3>Mind and Market Read by AI</h3>
+        <span class="role">AI-based market analysis project</span>
+        <p>Built an AI-powered solution to analyze customer behavior and forecast market trends, turning raw signals into actionable insight for strategic marketing decisions.</p>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-time"><span class="log-tag project">Project</span><br>Web App</div>
+      <div class="log-content">
+        <h3>Smart Task Manager</h3>
+        <span class="role">Web-based productivity app</span>
+        <p>A task management application with user authentication, task prioritization, and deadline reminders — built to help people organize daily workflows more efficiently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs" id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Certifications</h2>
+      <span class="section-tag">04 — Verified</span>
+    </div>
+    <div class="cert-list">
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">C and Go: Classical and Modern Programming Specialization</div>
+          <div class="cert-issuer">Coursera</div>
+        </div>
+        <span class="check">✓ certified</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Expressway to Data Science: Python Programming</div>
+          <div class="cert-issuer">Coursera</div>
+        </div>
+        <span class="check">✓ certified</span>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Programming in Java: A Hands-on Introduction Specialization</div>
+          <div class="cert-issuer">Coursera</div>
+        </div>
+        <span class="check">✓ certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Status: available</div>
+    <h2>Let's build something.</h2>
+    <p>Open to full stack developer and software engineering roles. Reach out directly — replies come fast.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:matheshsathish11@gmail.com">Email Mathesh →</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/mathesh-s" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/mathesh017" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-meta">
+      <span>Mathesh S — Full Stack Developer</span>
+      <span>Coimbatore, India</span>
+      <span>+91 80153 27131</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
